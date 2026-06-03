@@ -1,0 +1,48 @@
+{
+  "name": "wordflow",
+  "version": "2.0.0",
+  "description": "WordFlow - Windows desktop floating card vocabulary learning app",
+  "author": "WordFlow Team",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win portable",
+    "pack": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "electron": "^28.3.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.wordflow.app",
+    "productName": "WordFlow",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "data/*.json",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build-icon.png",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "WordFlow-${version}-portable.${ext}"
+    },
+    "portable": {
+      "artifactName": "WordFlow-${version}-portable.exe",
+      "unpackDirName": "WordFlow"
+    }
+  }
+}

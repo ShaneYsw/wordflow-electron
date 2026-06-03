@@ -1,0 +1,13 @@
+node_modules/
+dist/
+electron.zip
+*.log
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+*.portable.exe
+
+# Env
+.env
